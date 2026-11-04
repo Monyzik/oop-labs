@@ -152,7 +152,7 @@ namespace lab2 {
             }
 
             std::size_t index{0};
-            while (index < out_size and !(words[index] == word)) {
+            while (index < out_size and words[index] != word) {
                 ++index;
             }
             if (index < out_size) {
