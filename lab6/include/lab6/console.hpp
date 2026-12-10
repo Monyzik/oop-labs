@@ -19,4 +19,4 @@ namespace lab6 {
         Commands& commands_;
         const Queries& queries_;
     };
-} // namespace lab6
+}  // namespace lab6

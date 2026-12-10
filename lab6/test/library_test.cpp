@@ -99,4 +99,4 @@ namespace lab6 {
         EXPECT_EQ(Commands{store}.RemoveMatching(ByYear{2020}), 1u);
         EXPECT_EQ(Queries{store}.Select(ByYear{2022}), std::vector<int>{102});
     }
-} // namespace lab6
+}  // namespace lab6

@@ -1,12 +1,10 @@
-#include <utility>
-
 #include "lab6/library.hpp"
 
 #include <algorithm>
+#include <utility>
 
 namespace lab6 {
-    Loan::Loan(int book_id, int reader_id) : book_id(book_id), reader_id(reader_id) {
-    }
+    Loan::Loan(int book_id, int reader_id) : book_id(book_id), reader_id(reader_id) {}
 
     Loan::~Loan() = default;
 
@@ -18,13 +16,11 @@ namespace lab6 {
         return "На дом";
     }
 
-    ByAuthor::ByAuthor(std::string author) : author(std::move(author)) {
-    }
+    ByAuthor::ByAuthor(std::string author) : author(std::move(author)) {}
 
     bool ByAuthor::Matches(const Book& book) const {
         return book.author == author;
     }
-
 
     int ReadingRoomLoan::duration_hours() const {
         return 4;
@@ -36,8 +32,7 @@ namespace lab6 {
 
     BookCriterion::~BookCriterion() = default;
 
-    ByYear::ByYear(int year) : year(year) {
-    }
+    ByYear::ByYear(int year) : year(year) {}
 
     bool ByYear::Matches(const Book& book) const {
         return book.year == year;
@@ -47,8 +42,7 @@ namespace lab6 {
         return criterion.Matches(books.at(loan.book_id));
     }
 
-    Commands::Commands(Store& store) : store_(store) {
-    }
+    Commands::Commands(Store& store) : store_(store) {}
 
     bool Commands::SaveBook(int id, Book book, Mode mode) {
         if (store_.books.contains(id) != (mode == Mode::kEdit)) {
@@ -108,8 +102,7 @@ namespace lab6 {
         });
     }
 
-    Queries::Queries(const Store& store) : store_(store) {
-    }
+    Queries::Queries(const Store& store) : store_(store) {}
 
     const Book* Queries::FindBook(int id) const {
         const auto it = store_.books.find(id);
@@ -169,4 +162,4 @@ namespace lab6 {
         }
         return top;
     }
-}
+}  // namespace lab6

@@ -79,10 +79,7 @@ namespace lab6 {
         bool Matches(const Loan& loan, const BookCriterion& criterion) const;
     };
 
-    enum class Mode {
-        kAdd,
-        kEdit
-    };
+    enum class Mode { kAdd, kEdit };
 
     class Commands {
     public:
@@ -121,4 +118,4 @@ namespace lab6 {
     private:
         const Store& store_;
     };
-}
+}  // namespace lab6
